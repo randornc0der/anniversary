@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A small botanical anniversary note.">
+  <title>One month, my sweet girl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light only;
+      --background: #ffffff;
+      --surface: #ffffff;
+      --text: #111111;
+      --secondary-text: #777777;
+      --muted-text: #b5b5b5;
+      --line: #eaeaea;
+      --accent: #c9a6a6;
+      --stem: #9ba89c;
+      --leaf: #7f9a88;
+      --flower: #c9a6a6;
+      --ink-soft: #575151;
+      --accent-ink: #87595c;
+      --focus: #70474d;
+      --surface-soft: #fdfafa;
+      --shadow-soft: rgba(53, 30, 30, .055);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 280px; background: var(--background); }
+    body {
+      min-width: 280px;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Inter", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; touch-action: manipulation; }
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+    .page {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100svh;
+      padding: max(28px, env(safe-area-inset-top)) clamp(22px, 6vw, 88px) max(24px, env(safe-area-inset-bottom));
+    }
+    .masthead, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      letter-spacing: .2em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .masthead .mark { color: var(--text); font-weight: 500; }
+    .main { display: grid; place-items: center; padding: 25px 0 44px; }
+    .composition {
+      display: grid;
+      grid-template-columns: minmax(160px, .8fr) minmax(300px, 1.2fr);
+      align-items: center;
+      gap: clamp(28px, 8vw, 110px);
+      width: min(100%, 980px);
+    }
+    .copy { order: 1; border-top: 1px solid var(--line); padding-top: 19px; }
+    .eyebrow, .art-label, .modal-kicker {
+      color: var(--ink-soft);
+      font-size: 10px;
+      letter-spacing: .18em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow { margin: 0 0 18px; }
+    h1 {
+      max-width: 8ch;
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(49px, 7vw, 87px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .88;
+    }
+    h1 em { display: block; color: var(--accent-ink); font-style: italic; }
+    .subcopy {
+      max-width: 27ch;
+      margin: 27px 0 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .art-panel {
+      position: relative;
+      order: 1;
+      min-height: 490px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      box-shadow: 0 18px 48px var(--shadow-soft);
+    }
+    .art-panel::before, .art-panel::after {
+      position: absolute;
+      content: "";
+      background: var(--line);
+    }
+    .art-panel::before { top: 0; left: 21px; width: 1px; height: 28px; }
+    .art-panel::after { right: 0; bottom: 21px; width: 28px; height: 1px; }
+    .art-label { position: absolute; top: 21px; left: 22px; color: var(--muted-text); font-size: 9px; }
+    svg { display: block; width: 100%; height: 100%; min-height: 490px; }
+    .draw {
+      fill: none;
+      stroke-dasharray: var(--length);
+      stroke-dashoffset: var(--length);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .stem-line { stroke: var(--stem); stroke-width: 1.8; }
+    .leaf-line { stroke: var(--leaf); stroke-width: 1.45; }
+    .flower-line { stroke: var(--flower); stroke-width: 1.55; }
+    .flower-fill { fill: var(--surface); stroke: var(--flower); stroke-width: 1.55; }
+    .bouquet-ready .draw { stroke-dashoffset: 0; }
+    .begin-wrap {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100% - 44px);
+    }
+    .begin, .next {
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: .13em;
+      min-height: 44px;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .begin { padding: 10px 18px; }
+    .next { padding: 10px 22px; }
+    .begin:hover:not(:disabled), .next:hover:not(:disabled) { background: var(--surface); color: var(--text); transform: translateY(-1px); }
+    .begin:active:not(:disabled), .next:active:not(:disabled) { transform: translateY(1px); }
+    .begin:disabled, .next:disabled { cursor: default; opacity: .45; }
+    .status { min-height: 16px; color: var(--ink-soft); font-size: 11px; }
+    .footer { border-top: 1px solid var(--line); padding-top: 14px; }
+    .footer > span:last-child {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      overflow: hidden;
+      color: var(--accent-ink);
+      font-size: 0;
+    }
+    .footer > span:last-child::after {
+      display: block;
+      width: 16px;
+      height: 16px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.25 4.6 12.9A4.75 4.75 0 0 1 11.3 6.2L12 6.9l.7-.7a4.75 4.75 0 0 1 6.7 6.7L12 20.25Z' fill='none' stroke='%2387595c' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      content: "";
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(255, 255, 255, .94);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .7s ease;
+    }
+    .modal[hidden] { display: none; }
+    .modal.is-visible { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      position: relative;
+      width: min(100%, 570px);
+      padding: clamp(32px, 6vw, 62px);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 22px 80px var(--shadow-soft);
+      text-align: center;
+      transform: translateY(12px);
+      transition: transform .7s ease;
+    }
+    .modal.is-visible .modal-card { transform: translateY(0); }
+    .modal-kicker { margin: 0 0 18px; }
+    .modal h2 {
+      max-width: 11ch;
+      margin: 0 auto 30px;
+      font: 400 clamp(43px, 7vw, 72px)/.92 "Playfair Display", Georgia, serif;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 6 12 12M18 6 6 18' fill='none' stroke='%2370474d' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 16px;
+      color: var(--secondary-text);
+      cursor: pointer;
+      font-size: 0;
+      line-height: 1;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .modal-close:hover { border-color: var(--text); color: var(--text); transform: translateY(-1px); }
+    .modal-close:active { transform: translateY(1px); }
+    .icon { display: block; width: 16px; height: 16px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .error {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 14px;
+      border-left: 2px solid var(--accent);
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .error.is-visible { display: block; }
+    @media (max-width: 680px) {
+      .page { padding-top: 21px; }
+      .composition { grid-template-columns: 1fr; gap: 31px; }
+      .copy { order: 1; }
+      .art-panel { order: 2; min-height: min(112vw, 480px); }
+      svg { min-height: min(112vw, 480px); }
+      h1 { max-width: 10ch; font-size: clamp(48px, 14vw, 72px); }
+      .subcopy { margin-top: 17px; }
+      .main { padding: 31px 0 35px; }
+    }
+    @media (max-width: 420px) {
+      .masthead, .footer { font-size: 8px; letter-spacing: .14em; }
+      .begin-wrap { align-items: flex-start; flex-direction: column; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead"><span class="mark">01 / 01</span><span>for my sweet girl</span></header>
+    <main class="main">
+      <div class="composition">
+        <section class="copy" aria-labelledby="page-title">
+          <p class="eyebrow">A little anniversary note</p>
+          <h1 id="page-title">One month <em>with you.</em></h1>
+          <p class="subcopy">A small bouquet, drawn slowly, for the first of many little milestones.</p>
+        </section>
+        <section class="art-panel" aria-labelledby="art-title">
+          <span id="art-title" class="art-label">hand-drawn / 01</span>
+          <svg id="bouquet" viewBox="0 0 520 490" role="img" aria-labelledby="svg-title svg-description">
+            <title id="svg-title">A botanical bouquet</title>
+            <desc id="svg-description">A line-art bouquet with stems, leaves, and five flowers.</desc>
+            <g aria-hidden="true">
+              <path class="draw stem-line stem" style="--length:420" d="M258 420 C257 345 255 260 243 178 C237 134 229 100 217 70" />
+              <path class="draw stem-line stem" style="--length:410" d="M258 420 C275 350 298 276 327 205 C347 155 363 115 368 72" />
+              <path class="draw stem-line stem" style="--length:390" d="M258 420 C225 344 188 286 158 225 C133 174 119 132 120 91" />
+              <path class="draw stem-line stem" style="--length:330" d="M258 420 C300 360 350 310 391 273 C421 246 438 219 446 187" />
+              <path class="draw stem-line stem" style="--length:300" d="M258 420 C219 367 174 339 131 309 C102 289 82 266 73 237" />
+              <path class="draw leaf-line leaf" style="--length:105" d="M237 281 C206 271 186 252 181 224 C209 229 229 247 237 281Z" />
+              <path class="draw leaf-line leaf" style="--length:112" d="M285 311 C316 292 340 269 343 240 C314 248 294 269 285 311Z" />
+              <path class="draw leaf-line leaf" style="--length:105" d="M208 345 C179 337 155 322 144 298 C172 300 195 317 208 345Z" />
+              <path class="draw leaf-line leaf" style="--length:96" d="M324 365 C351 350 372 331 377 307 C351 313 332 331 324 365Z" />
+              <path class="draw leaf-line leaf" style="--length:83" d="M165 245 C139 238 120 222 115 201 C139 205 157 219 165 245Z" />
+              <path class="draw leaf-line leaf" style="--length:84" d="M377 274 C400 262 418 245 421 225 C399 230 383 246 377 274Z" />
+              <g class="flowers">
+                <path class="draw flower-fill flower" style="--length:360" d="M216 76 C193 68 187 45 204 32 C219 20 236 30 243 46 C247 25 265 17 280 29 C295 42 286 64 268 75 C291 73 307 87 302 103 C296 122 272 123 255 108 C250 132 227 140 213 125 C201 111 208 91 216 76Z" />
+                <path class="draw flower-fill flower" style="--length:330" d="M365 77 C343 65 342 43 358 33 C373 23 389 32 394 48 C401 28 420 23 432 38 C444 54 432 72 415 80 C437 83 447 99 438 113 C427 129 405 119 394 104 C385 126 363 128 352 113 C342 100 351 86 365 77Z" />
+                <path class="draw flower-fill flower" style="--length:315" d="M117 96 C95 85 94 64 109 52 C124 41 141 51 146 67 C153 48 171 43 184 57 C197 72 185 91 168 99 C190 103 199 119 190 133 C179 149 157 139 146 123 C137 145 115 147 104 132 C94 119 103 104 117 96Z" />
+                <path class="draw flower-fill flower" style="--length:220" d="M444 188 C427 178 429 160 442 153 C454 147 465 154 468 167 C475 153 490 153 497 165 C504 178 492 191 479 194 C494 202 495 216 485 224 C473 233 460 221 456 210 C446 222 432 216 428 205 C424 195 434 188 444 188Z" />
+                <path class="draw flower-fill flower" style="--length:230" d="M72 238 C55 229 57 212 70 205 C82 199 93 206 96 219 C103 205 118 205 125 217 C132 230 120 243 107 246 C122 254 123 268 113 276 C101 285 88 273 84 262 C74 274 60 268 56 257 C52 247 62 240 72 238Z" />
+                <circle class="draw flower-line flower-center" style="--length:40" cx="252" cy="81" r="9" />
+                <circle class="draw flower-line flower-center" style="--length:40" cx="393" cy="81" r="8" />
+                <circle class="draw flower-line flower-center" style="--length:40" cx="145" cy="101" r="8" />
+              </g>
+            </g>
+          </svg>
+          <div class="begin-wrap">
+            <button id="begin" class="begin" type="button">Begin</button>
+            <span id="status" class="status" aria-live="polite">ready when you are</span>
+          </div>
+          <p id="config-error" class="error" role="alert"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span>est. one month ago</span><span aria-hidden="true">♡</span></footer>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="message" aria-describedby="modal-description" aria-hidden="true" hidden>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close message">×</button>
+      <p class="modal-kicker">a note for you</p>
+      <p id="modal-description" class="sr-only">Your anniversary message is ready.</p>
+      <h2 id="message">Happy 1 month anniversary my sweet girl</h2>
+      <button id="next" class="next" type="button" disabled>Next</button>
+    </div>
+  </div>
+
+  <script>
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.systemDarkMode = String(prefersDark);
+
+    const bouquet = document.querySelector("#bouquet");
+    const begin = document.querySelector("#begin");
+    const status = document.querySelector("#status");
+    const modal = document.querySelector("#modal");
+    const modalClose = document.querySelector("#modal-close");
+    const next = document.querySelector("#next");
+    const configError = document.querySelector("#config-error");
+    modalClose.textContent = "";
+    document.querySelector(".footer > span:last-child").textContent = "";
+    const groups = [
+      [...document.querySelectorAll(".stem")],
+      [...document.querySelectorAll(".leaf")],
+      [...document.querySelectorAll(".flower, .flower-center")]
+    ];
+    let nextUrl = null;
+    let animationStarted = false;
+    let lastFocusedElement = begin;
+
+    function preparePaths() {
+      document.querySelectorAll(".draw").forEach((path) => {
+        const length = path.getTotalLength();
+        path.style.setProperty("--length", length);
+        path.style.strokeDasharray = String(length);
+        path.style.strokeDashoffset = String(length);
+      });
+    }
+
+    function setCompleted() {
+      document.querySelectorAll(".draw").forEach((path) => {
+        path.style.strokeDashoffset = "0";
+      });
+      bouquet.classList.add("bouquet-ready");
+    }
+
+    function animatePath(path, index, duration, stagger) {
+      const length = path.getTotalLength();
+      const animation = path.animate(
+        [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
+        {
+          duration,
+          delay: index * stagger,
+          easing: "cubic-bezier(.22,.61,.36,1)",
+          fill: "forwards"
+        }
+      );
+      return animation.finished;
+    }
+
+    async function animateGroup(paths, duration, stagger) {
+      await Promise.all(paths.map((path, index) => animatePath(path, index, duration, stagger)));
+    }
+
+    function showModal() {
+      lastFocusedElement = document.activeElement || begin;
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      status.textContent = "for you";
+      window.requestAnimationFrame(() => {
+        modal.classList.add("is-visible");
+        modalClose.focus();
+      });
+    }
+
+    async function startBouquet() {
+      if (animationStarted) return;
+      animationStarted = true;
+      begin.disabled = true;
+      status.textContent = "growing gently...";
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setCompleted();
+        showModal();
+        return;
+      }
+
+      const labels = ["drawing the stems...", "drawing the leaves...", "drawing the flowers..."];
+      for (let index = 0; index < groups.length; index += 1) {
+        status.textContent = labels[index];
+        await animateGroup(groups[index], index === 0 ? 820 : 760, index === 0 ? 110 : 95);
+      }
+      showModal();
+    }
+
+    async function loadConfig() {
+      try {
+        const response = await fetch("./config.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("config.json could not be loaded.");
+        const config = await response.json();
+        if (typeof config.nextUrl !== "string" || !config.nextUrl.trim()) {
+          throw new Error("nextUrl must be a non-empty URL.");
+        }
+        const parsed = new URL(config.nextUrl.trim());
+        if (!["http:", "https:"].includes(parsed.protocol) || !parsed.hostname) {
+          throw new Error("nextUrl must use http or https.");
+        }
+        nextUrl = parsed.href;
+        next.disabled = false;
+      } catch (error) {
+        configError.textContent = "Next is unavailable until config.json contains a valid http(s) nextUrl. Serve this page over HTTP when testing locally.";
+        configError.classList.add("is-visible");
+        console.error(error);
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-visible");
+      modal.setAttribute("aria-hidden", "true");
+      modal.hidden = true;
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      } else {
+        begin.focus();
+      }
+    }
+
+    function getModalFocusableElements() {
+      return [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    }
+
+    begin.addEventListener("click", startBouquet);
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!modal.classList.contains("is-visible")) return;
+      if (event.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusableElements = getModalFocusableElements();
+      if (focusableElements.length === 0) return;
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    next.addEventListener("click", () => {
+      if (nextUrl) window.location.assign(nextUrl);
+    });
+
+    preparePaths();
+    loadConfig();
+  </script>
+</body>
+</html>
